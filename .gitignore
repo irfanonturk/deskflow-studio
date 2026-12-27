@@ -1,0 +1,51 @@
+# JavaScript dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Rust/Tauri build output; retain Cargo.lock
+src-tauri/target/
+src-tauri/gen/schemas/
+src-tauri/.taurignore
+
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Personal databases, snapshots and backups
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+/snapshots/
+/backups/
+DeskFlow-Backup-*/
+
+# Local installers, shortcuts and diagnostic output
+/releases/
+*.exe
+*.msi
+*.lnk
+*.log
+tmp-ui-smoke.png
+/test-results/
+/playwright-report/
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
