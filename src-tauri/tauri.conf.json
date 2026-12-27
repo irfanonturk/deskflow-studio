@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "DeskFlow Studio",
+  "version": "0.2.0",
+  "identifier": "com.deskflow.studio",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost data: http://127.0.0.1:8080; connect-src ipc: http://ipc.localhost http://127.0.0.1:8080 ws://127.0.0.1:8080; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'",
+      "devCsp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost data: http://127.0.0.1:8080; connect-src ipc: http://ipc.localhost http://127.0.0.1:8080 ws://127.0.0.1:8080 ws://localhost:1420 ws://127.0.0.1:1420; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'",
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["$APPDATA/snapshots/*.png", "$APPDATA/snapshots/*.jpg", "$APPDATA/snapshots/*.jpeg", "$APPDATA/snapshots/*.webp"]
+      }
+    },
+    "windows": [
+      {
+        "label": "main",
+        "title": "DeskFlow Studio",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 980,
+        "minHeight": 680,
+        "maximized": true,
+        "resizable": true
+      },
+      {
+        "label": "floating-timer",
+        "title": "DeskFlow Timer",
+        "url": "index.html#/floating",
+        "width": 440,
+        "height": 96,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "visible": false,
+        "resizable": false
+      },
+      {
+        "label": "zen",
+        "title": "DeskFlow Zen",
+        "url": "index.html#/zen",
+        "fullscreen": true,
+        "visible": false
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ]
+  }
+}
