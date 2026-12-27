@@ -1,0 +1,442 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #121417;
+  background: #eeebe4;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.react-flow__pane {
+  cursor: grab;
+}
+
+.react-flow__pane:active {
+  cursor: grabbing;
+}
+
+.react-flow__node {
+  font-family: inherit;
+}
+
+.react-flow__handle {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #f7f5f0;
+  background: #5f7561;
+}
+
+.react-flow__edge-path {
+  stroke-linecap: round;
+}
+
+.react-flow__selection {
+  border-color: rgba(47, 111, 143, 0.45);
+  background: rgba(47, 111, 143, 0.08);
+}
+
+.deskflow-controls {
+  overflow: hidden;
+  border: 1px solid rgba(18, 20, 23, 0.1);
+  border-radius: 6px;
+  box-shadow: 0 16px 48px rgba(18, 20, 23, 0.12);
+}
+
+.deskflow-controls button {
+  border-bottom: 1px solid rgba(18, 20, 23, 0.08);
+  background: rgba(247, 245, 240, 0.92);
+  color: #121417;
+}
+
+.deskflow-controls button:hover {
+  background: #ffffff;
+}
+
+.deskflow-minimap {
+  overflow: hidden;
+  border: 1px solid rgba(18, 20, 23, 0.1);
+  border-radius: 6px;
+  background: rgba(247, 245, 240, 0.9);
+  box-shadow: 0 16px 48px rgba(18, 20, 23, 0.12);
+}
+
+.deskflow-minimap-compact {
+  width: 168px !important;
+  height: 86px !important;
+  left: 64px !important;
+  bottom: 18px !important;
+  opacity: 0.54;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.deskflow-minimap-compact:hover {
+  opacity: 0.95;
+  transform: scale(1.02);
+}
+
+.dark .deskflow-controls,
+.dark .deskflow-minimap {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(27, 31, 36, 0.92);
+}
+
+.dark .deskflow-controls button {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background: rgba(27, 31, 36, 0.92);
+  color: #f7f5f0;
+}
+
+.dark .deskflow-controls button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.deskflow-grid {
+  background-image:
+    linear-gradient(rgba(18, 20, 23, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 20, 23, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.dark .deskflow-grid {
+  background-image:
+    linear-gradient(rgba(247, 245, 240, 0.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 245, 240, 0.038) 1px, transparent 1px);
+}
+
+.deskflow-print-sheet {
+  display: none;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    color: #111827 !important;
+  }
+
+  .screen-app {
+    display: none !important;
+  }
+
+  .deskflow-print-sheet {
+    display: block !important;
+    width: 100%;
+    color: #111827;
+    font-family:
+      Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print-sheet-header {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 14px;
+    align-items: end;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #111827;
+    padding-bottom: 8px;
+  }
+
+  .print-eyebrow {
+    margin: 0 0 3px;
+    color: #6b7280;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .print-sheet-header h1 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.05;
+  }
+
+  .print-sheet-header p {
+    margin: 4px 0 0;
+    color: #4b5563;
+    font-size: 11px;
+  }
+
+  .print-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+
+  .print-metric {
+    border: 1px solid #cfd5dd;
+    border-radius: 6px;
+    padding: 5px 6px;
+    background: #f9fafb;
+  }
+
+  .print-metric span {
+    display: block;
+    color: #6b7280;
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .print-metric strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+  .print-week-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .print-week-strip-day {
+    display: grid;
+    grid-template-columns: 24px 1fr 44px;
+    gap: 6px;
+    align-items: end;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    padding: 5px;
+    background: #fbfbfa;
+  }
+
+  .print-week-strip-day span {
+    color: #6b7280;
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .print-week-strip-day div {
+    position: relative;
+    height: 22px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e5e7eb;
+  }
+
+  .print-week-strip-day i {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border-radius: 999px;
+    background: #5f7561;
+  }
+
+  .print-week-strip-day strong {
+    color: #374151;
+    font-size: 8px;
+    text-align: right;
+  }
+
+  .print-days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .print-day-card {
+    min-height: 155mm;
+    border: 1px solid #cfd5dd;
+    border-radius: 7px;
+    padding: 6px;
+    break-inside: avoid;
+    background: #ffffff;
+  }
+
+  .print-day-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 5px;
+  }
+
+  .print-day-title strong {
+    font-size: 11px;
+  }
+
+  .print-day-title span,
+  .print-day-totals {
+    color: #6b7280;
+    font-size: 9px;
+  }
+
+  .print-day-progress {
+    height: 4px;
+    overflow: hidden;
+    margin: 5px 0;
+    border-radius: 999px;
+    background: #e5e7eb;
+  }
+
+  .print-day-progress div {
+    height: 100%;
+    border-radius: 999px;
+    background: #5f7561;
+  }
+
+  .print-day-totals {
+    display: flex;
+    justify-content: space-between;
+    margin: 4px 0;
+  }
+
+  .print-day-badges {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    margin-bottom: 6px;
+  }
+
+  .print-day-badges span {
+    overflow: hidden;
+    border-radius: 999px;
+    background: #f3f4f6;
+    color: #4b5563;
+    font-size: 7px;
+    font-weight: 700;
+    padding: 3px 4px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .print-task-list {
+    display: grid;
+    gap: 4px;
+  }
+
+  .print-task-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4px minmax(0, 1fr);
+    gap: 5px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 5px;
+    background: #fbfbfa;
+  }
+
+  .print-task-color {
+    border-radius: 999px;
+  }
+
+  .print-task-card strong,
+  .print-task-card p,
+  .print-task-card span {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  .print-task-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .print-task-card strong {
+    font-size: 9px;
+    line-height: 1.18;
+  }
+
+  .print-task-card b {
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: #eef2ef;
+    color: #4b6250;
+    font-size: 6px;
+    font-weight: 800;
+    padding: 2px 4px;
+    text-transform: uppercase;
+  }
+
+  .print-task-card p {
+    margin: 2px 0;
+    color: #6b7280;
+    font-size: 8px;
+    line-height: 1.2;
+  }
+
+  .print-task-card span {
+    color: #4b5563;
+    font-size: 8px;
+    font-style: normal;
+  }
+
+  .print-task-progress {
+    height: 3px;
+    overflow: hidden;
+    margin: 4px 0 3px;
+    border-radius: 999px;
+    background: #e5e7eb;
+  }
+
+  .print-task-progress i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  .print-empty {
+    border: 1px dashed #d1d5db;
+    border-radius: 6px;
+    padding: 10px 4px;
+    color: #9ca3af;
+    font-size: 9px;
+    text-align: center;
+  }
+
+  .print-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 7px;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 5px;
+    color: #9ca3af;
+    font-size: 8px;
+  }
+
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+}
